@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MADNESS Brain</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #0f1117;
+        color: #e0e0e0;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+      }
+
+      .subtitle {
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 32px;
+      }
+
+      .card {
+        background: #1a1d27;
+        border: 1px solid #2a2d3a;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .card h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #a78bfa;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 16px;
+      }
+
+      .steps {
+        list-style: none;
+        counter-reset: steps;
+      }
+
+      .steps li {
+        counter-increment: steps;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 0.92rem;
+        color: #c0c0c0;
+        line-height: 1.5;
+      }
+
+      .steps li::before {
+        content: counter(steps);
+        background: #a78bfa;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.75rem;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .steps li strong {
+        color: #ffffff;
+      }
+
+      .btn-download {
+        display: inline-block;
+        margin-top: 16px;
+        background: #a78bfa;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn-download:hover { background: #7c3aed; }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-action {
+        background: #1e2235;
+        border: 1px solid #3a3d50;
+        color: #e0e0e0;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-action:hover {
+        background: #2a2d42;
+        border-color: #a78bfa;
+        color: #a78bfa;
+      }
+
+      .query-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .query-row input {
+        flex: 1;
+        background: #0f1117;
+        border: 1px solid #2a2d3a;
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #e0e0e0;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .query-row input:focus {
+        border-color: #a78bfa;
+      }
+
+      .query-row input::placeholder { color: #555; }
+
+      .btn-run {
+        background: #a78bfa;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-space: nowrap;
+      }
+
+      .btn-run:hover { background: #7c3aed; }
+
+      .output {
+        margin-top: 16px;
+        background: #0f1117;
+        border: 1px solid #2a2d3a;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 0.88rem;
+        color: #a0a0a0;
+        min-height: 80px;
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+
+      <h1>MADNESS Brain</h1>
+      <p class="subtitle">AI-powered knowledge assistant for your team</p>
+
+      <div class="card">
+        <h2>Setup — First Time Only</h2>
+        <ul class="steps">
+          <li>Click <strong>Download Setup Files</strong> below and save <strong>launch.bat</strong> to your Downloads folder</li>
+          <li>Right-click <strong>launch.bat</strong> and select <strong>Run as administrator</strong></li>
+          <li>Click <strong>Yes</strong> on the security prompt — it will generate all required files and start the bridge automatically on every login</li>
+        </ul>
+        <button class="btn-download" onclick="prepareDownloads()">Download Setup Files</button>
+        <div id="download-links" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid #2a2d3a;">
+          <p style="color:#888; font-size:0.85rem; margin-bottom:10px;">Click each file to download, then follow the steps above:</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ask MADNESS</h2>
+        <div class="actions">
+          <button class="btn-action" onclick="prefill('Create a proposal for the supply chain industry')">Generate Proposal</button>
+          <button class="btn-action" onclick="runTask('search')">Search MADNESS</button>
+        </div>
+        <div class="query-row">
+          <input id="queryBox" type="text" placeholder="Or type your own prompt..." />
+          <button class="btn-run" onclick="runQuery()">Run</button>
+        </div>
+        <div class="output" id="output">Output will appear here...</div>
+      </div>
+
+    </div>
+
+    <script>
+      function prefill(text) {
+        document.getElementById('queryBox').value = text;
+        document.getElementById('queryBox').focus();
+      }
+
+      async function runTask(task) {
+        document.getElementById('output').textContent = 'Running...';
+        const res = await fetch(`http://localhost:9999/?task=${task}`);
+        document.getElementById('output').textContent = await res.text();
+      }
+
+      async function runQuery() {
+        const query = document.getElementById('queryBox').value.trim();
+        if (!query) return;
+        document.getElementById('output').textContent = 'Running...';
+        const res = await fetch(`http://localhost:9999/?task=custom&query=${encodeURIComponent(query)}`);
+        document.getElementById('output').textContent = await res.text();
+      }
+
+      function prepareDownloads() {
+        const bridge = `$scriptPath = "$env:USERPROFILE\\Downloads\\runClaude.ps1"
+
+$listener = [System.Net.HttpListener]::new()
+$listener.Prefixes.Add("http://localhost:9999/")
+$listener.Start()
+Write-Host "Bridge running on http://localhost:9999/ - keep this window open"
+
+while ($listener.IsListening) {
+    $context = $listener.GetContext()
+    $task  = $context.Request.QueryString["task"]
+    $query = $context.Request.QueryString["query"]
+
+    $context.Response.Headers.Add("Access-Control-Allow-Origin", "*")
+    $context.Response.ContentType = "text/plain"
+
+    if ($task) {
+        $output = & $scriptPath -task $task -query $query 2>&1
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($output)
+    } else {
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes("No task provided")
+    }
+
+    $context.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+    $context.Response.Close()
+}`;
+
+        const runClaude = `param (
+    [string]$task,
+    [string]$query
+)
+
+if ($task -eq "proposal") {
+    $prompt = "Generate a proposal using MADNESS knowledge and structured reasoning."
+}
+elseif ($task -eq "search") {
+    $prompt = "Search the MADNESS knowledge base and summarize key insights."
+}
+elseif ($task -eq "custom" -and $query) {
+    $prompt = $query
+}
+else {
+    $prompt = "Unknown task"
+}
+
+claude -p "$prompt"`;
+
+        function b64(str) {
+          return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        const launcher = `@echo off
+echo Setting up MADNESS Bridge...
+
+:: Write bridge.ps1 from embedded content
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[IO.File]::WriteAllText('%USERPROFILE%\\Downloads\\bridge.ps1', [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${b64(bridge)}'))); Unblock-File '%USERPROFILE%\\Downloads\\bridge.ps1'; Write-Host 'bridge.ps1 written'"
+
+:: Write runClaude.ps1 from embedded content
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[IO.File]::WriteAllText('%USERPROFILE%\\Downloads\\runClaude.ps1', [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('${b64(runClaude)}'))); Unblock-File '%USERPROFILE%\\Downloads\\runClaude.ps1'; Write-Host 'runClaude.ps1 written'"
+
+:: Register bridge.ps1 as a Task Scheduler startup task
+schtasks /create /tn "MADNESSBridge" /tr "powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File '%USERPROFILE%\\Downloads\\bridge.ps1'" /sc onlogon /rl highest /f
+
+echo.
+echo Setup complete! The bridge will start automatically on every login.
+echo Starting the bridge now...
+
+powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File "%USERPROFILE%\\Downloads\\bridge.ps1"
+`;
+
+        const container = document.getElementById('download-links');
+        container.innerHTML = '<p style="color:#888; font-size:0.85rem; margin-bottom:10px;">Click to download:</p>';
+
+        const blob = new Blob([launcher], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'launch.bat';
+        a.textContent = '⬇ launch.bat';
+        a.style.cssText = 'display:block; color:#a78bfa; margin:6px 0; font-size:0.95rem; text-decoration:none;';
+        a.onmouseover = () => a.style.textDecoration = 'underline';
+        a.onmouseout  = () => a.style.textDecoration = 'none';
+        container.appendChild(a);
+        container.style.display = 'block';
+      }
+    </script>
+  </body>
+</html>
